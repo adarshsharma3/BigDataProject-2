@@ -18,18 +18,19 @@
 
         <main>
             <section class="card">
-                <h2>Get Recommendations</h2>
+                <h2>Actions</h2>
                 <div class="input-group">
                     <label for="userId">User ID</label>
                     <input type="number" id="userId" placeholder="Enter User ID (e.g., 1)" min="1">
                 </div>
-                <button id="getRecsBtn" class="btn primary">Get Recommendations</button>
-            </section>
-
-            <section class="card">
-                <h2>Model Management</h2>
-                <p>Retrain the model with the latest data.</p>
-                <button id="trainBtn" class="btn secondary">Train Model</button>
+                <div class="button-group">
+                    <button id="getRecsBtn" class="btn primary">
+                        <span class="icon">🔍</span> Get Recommendations
+                    </button>
+                    <button id="trainBtn" class="btn secondary">
+                        <span class="icon">🔄</span> Train Model
+                    </button>
+                </div>
             </section>
 
             <div id="resultsArea" class="hidden">

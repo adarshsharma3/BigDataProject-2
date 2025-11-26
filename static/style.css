@@ -94,35 +94,56 @@ input[type="number"]:focus {
     box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
 }
 
+.button-group {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
 .btn {
-    display: inline-block;
-    padding: 0.75rem 1.5rem;
-    border-radius: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.875rem 1.5rem;
+    border-radius: 0.75rem;
     font-weight: 600;
     text-align: center;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.3s ease;
     border: none;
     font-size: 1rem;
-    width: 100%;
+    flex: 1;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.btn .icon {
+    margin-right: 0.5rem;
+    font-size: 1.1em;
 }
 
 .btn.primary {
-    background-color: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
     color: white;
 }
 
 .btn.primary:hover {
-    background-color: var(--primary-hover);
+    filter: brightness(1.1);
+    box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);
 }
 
 .btn.secondary {
-    background-color: var(--secondary-color);
+    background: linear-gradient(135deg, var(--secondary-color), var(--secondary-hover));
     color: white;
 }
 
 .btn.secondary:hover {
-    background-color: var(--secondary-hover);
+    filter: brightness(1.1);
+    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
 }
 
 .hidden {
@@ -140,27 +161,39 @@ h3 {
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: 1fr;
     gap: 1rem;
 }
 
 .rec-item {
     background-color: var(--card-bg);
     border: 1px solid var(--border-color);
-    padding: 1rem;
-    border-radius: 0.5rem;
-    text-align: center;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.rec-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border-color: var(--primary-color);
 }
 
 .rec-name {
     font-weight: 600;
-    margin-bottom: 0.5rem;
-    display: block;
+    font-size: 1.1rem;
+    color: var(--text-color);
 }
 
 .rec-rating {
-    font-size: 0.875rem;
+    font-size: 0.9rem;
     color: var(--text-muted);
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
 }
 
 #loading {
